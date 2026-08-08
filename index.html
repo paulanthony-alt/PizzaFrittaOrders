@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizza Fritta Orders &middot; St. Roch Feast</title>
+  <meta name="description" content="Order fresh pizza fritta from the St. Roch Feast charity fair in Greenwich, CT. Cash-only pickup." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="banner-flag" aria-hidden="true"></div>
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">🍕</span>
+        <div>
+          <h1>Pizza Fritta</h1>
+          <p class="tagline">St. Roch Feast &middot; Greenwich, CT</p>
+        </div>
+      </div>
+      <p class="charity-note">A charity fundraiser 🙏</p>
+    </div>
+  </header>
+
+  <!-- Cash-only banner -->
+  <div class="cash-banner" role="note">
+    <span class="cash-icon" aria-hidden="true">💵</span>
+    <span><strong>Cash only.</strong> Pay when you pick up your order &mdash; we can&rsquo;t accept cards or online payment.</span>
+  </div>
+
+  <main class="wrap layout">
+    <!-- MENU -->
+    <section class="menu" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">Menu</h2>
+      <p class="menu-sub">Fresh-fried to order. Tap <strong>Add</strong> to build your order.</p>
+      <div id="menu-list" class="menu-list">
+        <!-- items injected by JS -->
+      </div>
+    </section>
+
+    <!-- ORDER / CART -->
+    <aside class="cart-col">
+      <form id="order-form" class="cart" aria-labelledby="cart-heading" novalidate>
+        <h2 id="cart-heading">Your Order</h2>
+
+        <div id="cart-items" class="cart-items">
+          <p class="cart-empty">Your order is empty. Add something tasty! 🍕</p>
+        </div>
+
+        <div class="cart-total-row">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+
+        <div class="pickup-reminder">
+          <span aria-hidden="true">🛍️</span>
+          <span><strong>Pickup only.</strong> Bring <strong>cash</strong> to the St. Roch Feast booth.</span>
+        </div>
+
+        <fieldset class="customer-fields">
+          <legend>Your details</legend>
+
+          <label for="name">Name <span class="req">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required placeholder="First &amp; last name" />
+
+          <label for="phone">Phone <span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" required placeholder="(203) 555-0123" />
+
+          <label for="pickupTime">Pickup time</label>
+          <input type="text" id="pickupTime" name="pickupTime" placeholder="e.g. 6:30 PM, or ASAP" />
+
+          <label for="notes">Notes (allergies, extra sugar…)</label>
+          <textarea id="notes" name="notes" rows="2" placeholder="Anything we should know?"></textarea>
+        </fieldset>
+
+        <p class="confirm-cash">By placing this order you agree to pay <strong>cash</strong> at pickup. 💵</p>
+
+        <button type="submit" id="submit-btn" class="submit-btn" disabled>
+          Place Order
+        </button>
+        <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </aside>
+  </main>
+
+  <!-- Confirmation modal -->
+  <div id="confirm-modal" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal-check" aria-hidden="true">✅</div>
+      <h2 id="confirm-title">Order received!</h2>
+      <p id="confirm-body"></p>
+      <div class="modal-cash-reminder">
+        <span aria-hidden="true">💵</span>
+        <span>Remember: <strong>cash only</strong> at pickup.</span>
+      </div>
+      <button type="button" id="modal-close" class="submit-btn">Order more / Done</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Grazie for supporting the St. Roch Feast! 🇮🇹 All proceeds benefit the parish charity fair.</p>
+    <p class="footer-cash">🍕 Cash-only &middot; Pickup at the booth</p>
+  </footer>
+
+  <script type="module" src="js/order.js"></script>
+</body>
+</html>

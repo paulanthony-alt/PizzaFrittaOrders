@@ -1,0 +1,11 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Firebase local tooling (not needed for this static app, but just in case)
+.firebase/
+firebase-debug.log
+node_modules/

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders Dashboard &middot; Pizza Fritta</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="wrap admin-header-inner">
+      <div class="brand">
+        <span class="brand-emoji" aria-hidden="true">🍕</span>
+        <div>
+          <h1>Orders Dashboard</h1>
+          <p class="tagline">St. Roch Feast &middot; live orders</p>
+        </div>
+      </div>
+      <div class="admin-controls">
+        <button type="button" id="sound-toggle" class="ghost-btn" aria-pressed="true">🔔 Sound on</button>
+        <button type="button" id="notify-toggle" class="ghost-btn">🔕 Enable pop-ups</button>
+        <span id="conn-status" class="conn-status">Connecting…</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-stats wrap">
+    <div class="stat"><span id="stat-new" class="stat-num">0</span><span class="stat-label">New</span></div>
+    <div class="stat"><span id="stat-ready" class="stat-num">0</span><span class="stat-label">Ready</span></div>
+    <div class="stat"><span id="stat-done" class="stat-num">0</span><span class="stat-label">Picked up</span></div>
+    <div class="stat"><span id="stat-revenue" class="stat-num">$0</span><span class="stat-label">Cash total 💵</span></div>
+  </div>
+
+  <main class="wrap">
+    <div id="setup-warning" class="setup-warning" hidden>
+      ⚠️ <strong>Firebase isn't set up yet.</strong> Add your project config in
+      <code>js/firebase-config.js</code> (see <code>README.md</code>) and reload this page.
+    </div>
+    <div id="orders" class="orders-grid">
+      <p id="orders-empty" class="orders-empty">Waiting for orders… 🍕</p>
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// ---------------------------------------------------------------------------
+// Firestore security rules for the Pizza Fritta ordering app.
+//
+// These rules are tuned for a short, low-stakes charity event:
+//   • ANYONE can CREATE an order (customers placing orders — no login needed).
+//   • ANYONE can READ / UPDATE orders (so the admin dashboard works without
+//     you having to set up Firebase Authentication).
+//   • NOBODY can DELETE orders from the app (keeps your records intact).
+//   • A basic shape check prevents junk documents.
+//
+// ⚠️ Trade-off: because reads are open, anyone who knows your Firestore URL
+// could technically read the order list. For a two-day parish fair that's
+// usually fine. If you want it locked down, see the "Locking it down" section
+// in README.md — it walks you through requiring a login for the dashboard.
+// ---------------------------------------------------------------------------
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /orders/{orderId} {
+
+      // Customers create orders. Validate the basic shape so the collection
+      // can't be filled with arbitrary data.
+      allow create: if
+        request.resource.data.customerName is string &&
+        request.resource.data.customerName.size() > 0 &&
+        request.resource.data.customerName.size() < 120 &&
+        request.resource.data.phone is string &&
+        request.resource.data.phone.size() < 40 &&
+        request.resource.data.items is list &&
+        request.resource.data.items.size() > 0 &&
+        request.resource.data.total is number &&
+        request.resource.data.total >= 0 &&
+        request.resource.data.status == 'new' &&
+        request.resource.data.paymentMethod == 'cash';
+
+      // Dashboard reads all orders and flips status (new → ready → done).
+      allow read: if true;
+      allow update: if request.resource.data.diff(resource.data)
+                          .affectedKeys().hasOnly(['status']);
+
+      // No deleting from the client.
+      allow delete: if false;
+    }
+
+    // Everything else is closed by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
